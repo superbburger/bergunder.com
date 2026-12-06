@@ -359,31 +359,62 @@ p.small,
 
 .genre-filter {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
   padding-bottom: 3rem;
 }
 
-.genre-filter button {
-  font: inherit;
+.genre-filter label {
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #2f7e6b;
-  background: #ffffff55;
+}
+
+.genre-filter select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1c2642;
+  background-color: #ffffff88;
+  /* chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232f7e6b' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem;
   border: 2px solid #ffffff88;
-  padding: 0.5rem 1rem;
+  border-radius: 0;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
   cursor: pointer;
   transition: all 100ms ease-in;
 }
 
-.genre-filter button:hover {
-  background: #ffffff;
+.genre-filter select:hover,
+.genre-filter select:focus-visible {
+  background-color: #ffffff;
 }
 
-.genre-filter button[aria-pressed="true"] {
-  background: #2f7e6b;
-  border-color: #2f7e6b;
-  color: #ffffff;
+@media screen and (max-width: 960px) {
+  /* keep the filter reachable while scrolling on smaller screens */
+  .genre-filter {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin: 0 -3rem 2rem;
+    padding: 0.75rem 3rem;
+    background: #c7e3dcee;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .genre-filter select {
+    flex: 1;
+  }
+
+  .albums-container {
+    scroll-margin-top: 5rem;
+  }
 }

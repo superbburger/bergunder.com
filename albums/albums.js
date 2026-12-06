@@ -117,15 +117,19 @@ function setupGenreFilter(albums, container) {
 
   const nav = document.createElement("nav");
   nav.className = "genre-filter";
-  nav.innerHTML = [`<button data-genre="">All (${albums.length})</button>`]
-    .concat(
-      genres.map(
-        (genre) =>
-          `<button data-genre="${escapeHTML(genre)}">${escapeHTML(genre)} (${counts[genre]})</button>`
-      )
-    )
-    .join("");
+  nav.innerHTML = `
+    <label for="genre-select">Genre</label>
+    <select id="genre-select">
+      <option value="">All genres (${albums.length})</option>
+      ${genres
+        .map(
+          (genre) =>
+            `<option value="${escapeHTML(genre)}">${escapeHTML(genre)} (${counts[genre]})</option>`
+        )
+        .join("")}
+    </select>`;
   container.before(nav);
+  const select = nav.querySelector("select");
 
   function show() {
     const hash = decodeURIComponent(location.hash.slice(1));
@@ -133,17 +137,17 @@ function setupGenreFilter(albums, container) {
     const shown = genre ? albums.filter((album) => album.Genre === genre) : albums;
     container.innerHTML = albumsToHTML(shown);
     container.querySelectorAll(".album-back").forEach((back) => (back.inert = true));
-    nav.querySelectorAll("button").forEach((button) => {
-      button.setAttribute("aria-pressed", button.dataset.genre === genre);
-    });
+    select.value = genre;
   }
 
-  nav.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    const genre = button.dataset.genre;
+  select.addEventListener("change", () => {
+    const genre = select.value;
     history.replaceState(null, "", genre ? `#${encodeURIComponent(genre)}` : location.pathname);
     show();
+    // If the filter is stuck to the top (scrolled down on mobile), jump back to the first album.
+    if (container.getBoundingClientRect().top < 0) {
+      container.scrollIntoView({ block: "start" });
+    }
   });
   window.addEventListener("hashchange", show);
   show();
