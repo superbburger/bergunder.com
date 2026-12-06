@@ -133,7 +133,7 @@ p.small,
 
 .albums-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   padding-bottom: 6rem;
   gap: 64px;
   min-height: 100dvh;
@@ -243,4 +243,41 @@ p.small,
   align-self: start;
   align-content: start;
   grid-area: notes;
+}
+
+/*
+*
+* GENRE FILTER *
+*
+*/
+
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 3rem;
+}
+
+.genre-filter button {
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #2f7e6b;
+  background: #ffffff55;
+  border: 2px solid #ffffff88;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 100ms ease-in;
+}
+
+.genre-filter button:hover {
+  background: #ffffff;
+}
+
+.genre-filter button[aria-pressed="true"] {
+  background: #2f7e6b;
+  border-color: #2f7e6b;
+  color: #ffffff;
 }
