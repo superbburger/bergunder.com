@@ -1,3 +1,5 @@
+const albumsSource = document.currentScript?.dataset.src || "albums.json";
+
 function albumToHTML(album) {
   return `
     <div class="album-card">
@@ -35,9 +37,9 @@ function escapeHTML(str) {
 
 async function loadAndConvertAlbums() {
   try {
-    const response = await fetch("albums.json");
+    const response = await fetch(albumsSource);
     if (!response.ok) {
-      throw new Error(`Failed to load albums.json: ${response.status}`);
+      throw new Error(`Failed to load ${albumsSource}: ${response.status}`);
     }
     const albums = await response.json();
     return albumsToHTML(albums);
