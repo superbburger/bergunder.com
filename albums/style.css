@@ -127,7 +127,7 @@ p {
   color: var(--primary);
 }
 
-/* compact-disc icon linking to the albums landing page */
+/* headphones icon linking to the albums landing page */
 .nav-icon {
   display: inline-flex;
   align-items: center;
@@ -206,6 +206,29 @@ p {
 .genre-filter select:hover,
 .genre-filter select:focus-visible {
   background-color: var(--placeholder);
+}
+
+@media screen and (min-width: 961px) {
+  /* year pages: put the filter in the top right of the intro, beside the
+     heading. It stays a separate element so it can go sticky below 960px. */
+  .page:has(> .genre-filter) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+  .page:has(> .genre-filter) > .intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .page:has(> .genre-filter) > .genre-filter {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 12px 0 0;
+  }
+  .page:has(> .genre-filter) > .albums-container {
+    grid-column: 1 / -1;
+  }
 }
 
 @media screen and (max-width: 960px) {

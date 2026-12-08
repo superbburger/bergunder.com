@@ -4,6 +4,7 @@
   --accent-500: #2e63d4;
   --neutral-100: #fcf4f1;
   --primary: #333333;
+  --muted: #666666;
   --link: #2e63d4;
 }
 
@@ -131,6 +132,50 @@ p.small,
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+}
+/* the class display rules below would otherwise override the hidden attribute
+   that script.js toggles between grid and detail views */
+.heading-controls [hidden] {
+  display: none !important;
+}
+/* faint box grouping the up / zoom controls, setting them apart from the
+   page links */
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border-radius: 6px;
+  background-color: #efefef;
+}
+/* site nav icons (albums, 35mm), spaced to match the album and film pages.
+   The left margin plus the 4px controls gap gives 1rem between the control
+   box and the CD. */
+.heading-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 12px;
+}
+.heading-nav a {
+  color: var(--muted);
+}
+.heading-nav a[aria-current="page"] {
+  color: var(--primary);
+}
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+}
+.nav-icon svg {
+  display: block;
+}
+@media screen and (max-width: 480px) {
+  .heading-nav {
+    gap: 0.75rem;
+  }
 }
 .heading-name {
   font-size: 1rem;
