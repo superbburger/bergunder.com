@@ -58,7 +58,6 @@ function albumToHTML(album) {
         <div class="album-genre">${escapeHTML(album.Genre)}</div>
         <div class="album-year">${escapeHTML(album.Year)}</div>
       </div>
-      <div class="glare"></div>
     </div>
   `.trim();
 }
@@ -144,8 +143,13 @@ function setupGenreFilter(albums, container) {
     const genre = select.value;
     history.replaceState(null, "", genre ? `#${encodeURIComponent(genre)}` : location.pathname);
     show();
-    // If the filter is stuck to the top (scrolled down on mobile), jump back to the first album.
-    if (container.getBoundingClientRect().top < 0) {
+    // If the first album has scrolled up behind the header/filter, jump back to it.
+    const header = document.querySelector(".heading");
+    const coveredTo = Math.max(
+      nav.getBoundingClientRect().bottom,
+      header ? header.getBoundingClientRect().bottom : 0
+    );
+    if (container.getBoundingClientRect().top < coveredTo) {
       container.scrollIntoView({ block: "start" });
     }
   });

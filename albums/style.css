@@ -1,12 +1,25 @@
+/* Matches the main site (../style.css): Helvetica Neue, uppercase headings,
+   neutral palette, fixed header bar. */
+
 :root {
-  margin: 0;
-  padding: 0;
+  --primary: #333333;
+  --muted: #666666;
+  --border: #eeeeee;
+  --placeholder: #f2f2f2;
+  --accent-500: #2e63d4;
+  --header-h: 57px;
+  --ease: cubic-bezier(0, 0.6, 0.5, 1);
 }
 
 html {
-  font-size: 1em;
-  font-family: "Figtree", "Futura", "Futura PT", -apple-system,
-    BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-family:
+    "Helvetica Neue",
+    "Helvetica",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Onest",
+    sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -17,17 +30,19 @@ html {
 
 body {
   margin: 0;
-  padding: 3rem;
-  background: #ffffff;
-  background: #c7e3dc;
-  color: #1c2642;
+  padding: 0;
+  background-color: #fff;
+  color: var(--primary);
   font-size: 1rem;
 }
-a {
-  color: #2d4178;
-  transition: all 150ms ease-in;
-}
 
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  opacity: 0.8;
+}
 a:active {
   opacity: 0.9;
 }
@@ -38,46 +53,14 @@ a:active {
 *
 */
 
-h1,
-.sans-7 {
-  font-size: 2rem;
+h1 {
+  font-size: 4rem;
   font-weight: 500;
-  line-height: 3rem;
-  padding-bottom: 2rem;
+  line-height: 3.4rem;
+  padding: 0;
   margin: 0;
+  text-transform: uppercase;
   letter-spacing: -0.03em;
-}
-
-h2,
-.sans-6 {
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 2rem;
-  margin: 0;
-  padding-bottom: 0.5rem;
-
-  vertical-align: baseline;
-  letter-spacing: -0.01em;
-}
-
-h3,
-.sans-5,
-.title {
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.5rem;
-  padding-bottom: 0.5rem;
-  margin: 0;
-
-  letter-spacing: 0;
-}
-h4,
-.project {
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.25rem;
-  padding-bottom: 0.5rem;
-  margin: 0;
 }
 
 p {
@@ -86,70 +69,269 @@ p {
   vertical-align: baseline;
 }
 
-p.small,
-.date {
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  opacity: 0.8;
-  vertical-align: baseline;
-}
-
-.albumArt {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.glare {
-  margin: 2px;
-  display: flex;
-  grid-area: cover;
-  background: #ffffff00;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.05) 2%,
-    rgba(255, 255, 255, 0.8) 13%,
-    rgba(255, 255, 255, 0.05) 29%,
-    rgba(255, 255, 255, 0.1) 100%
-  );
-  backdrop-filter: blur(2px);
-  transition: 250ms all ease;
-  pointer-events: none;
-}
-
-.album-card:hover > .glare {
-  opacity: 0;
-  backdrop-filter: blur(0px);
-}
-
-@media screen and (max-width: 960px) {
-  .glare {
-    display: none;
-    opacity: 0;
-    backdrop-filter: blur(0px);
+@media screen and (max-width: 640px) {
+  h1 {
+    font-size: 2.5rem;
+    line-height: 2.25rem;
   }
 }
 
+/*
+*
+* HEADER *
+*
+*/
+
+.heading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--header-h);
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: #ffffffdd;
+  border-bottom: 1px solid var(--primary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.heading-name {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 2rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.heading-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.heading-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 2rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.heading-nav a[aria-current="page"] {
+  color: var(--primary);
+}
+
+/* compact-disc icon linking to the albums landing page */
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+}
+.nav-icon svg {
+  display: block;
+}
+
+@media screen and (max-width: 480px) {
+  .heading-nav {
+    gap: 0.75rem;
+  }
+}
+
+/*
+*
+* PAGE *
+*
+*/
+
+.page {
+  padding: calc(var(--header-h) + 12px) 12px 4rem;
+}
+
+.intro {
+  padding: 12px 0 2.5rem;
+}
+
+.intro h1 {
+  max-width: 20ch;
+}
+
+/*
+*
+* GENRE FILTER *
+*
+*/
+
+.genre-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.genre-filter label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.genre-filter select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--primary);
+  background-color: #fff;
+  /* chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333333' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.genre-filter select:hover,
+.genre-filter select:focus-visible {
+  background-color: var(--placeholder);
+}
+
+@media screen and (max-width: 960px) {
+  /* keep the filter reachable just under the header while scrolling */
+  .genre-filter {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    margin: 0 -12px 1.5rem;
+    padding: 0.75rem 12px;
+    background: #ffffffdd;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .genre-filter select {
+    flex: 1;
+  }
+
+}
+
+/*
+*
+* ALBUM GRID *
+*
+*/
+
 .albums-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  padding-bottom: 6rem;
-  gap: 64px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: 2.5rem 1.5rem;
   min-height: 100dvh;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+@media screen and (max-width: 960px) {
+  /* clear the header and the sticky genre filter */
+  .albums-container {
+    scroll-margin-top: calc(var(--header-h) + 4.5rem);
+  }
 }
 
 .album-card {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: 2rem 1fr;
   grid-template-areas: "spine cover" ". title" ". artist" ". notes";
-  background-color: #ffffff00;
   align-content: start;
-  transition: all 100ms ease-in;
 }
-.album-card:hover {
-  background-color: #ffffff;
+
+/* spine: genre and year set vertically, like the badges on the main site */
+.album-details {
+  grid-area: spine;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--primary);
 }
+
+.album-genre,
+.album-year {
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem;
+}
+
+.album-title {
+  grid-area: title;
+  margin: 0;
+  padding-top: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--primary);
+  transition: color 0.15s ease;
+}
+
+.album-artist {
+  grid-area: artist;
+  margin: 0;
+  padding-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.album-notes {
+  grid-area: notes;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.album-notes:empty {
+  display: none;
+}
+
+.album-card:hover .album-title {
+  color: var(--accent-500);
+}
+.album-card:hover > .album-notes {
+  opacity: 1;
+}
+
+@media (pointer: coarse) and (hover: none) {
+  .album-notes {
+    opacity: 1;
+  }
+}
+
+/*
+*
+* COVER FLIP *
+*
+*/
 
 .album-cover {
   grid-area: cover;
@@ -162,7 +344,7 @@ p.small,
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 250ms cubic-bezier(0, 0.6, 0.5, 1);
+  transition: transform 250ms var(--ease);
 }
 
 .album-card.flipped .album-flip {
@@ -173,8 +355,10 @@ p.small,
   position: absolute;
   inset: 0;
   box-sizing: border-box;
-  border: 2px solid #ffffff88;
+  border: none;
+  background-color: var(--placeholder);
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -183,6 +367,10 @@ p.small,
 .album-front {
   padding: 0;
   cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.album-card:hover .album-front {
+  opacity: 0.8;
 }
 
 .album-back {
@@ -198,7 +386,7 @@ p.small,
   content: "";
   position: absolute;
   inset: 0;
-  background: #c7e3dcdd;
+  background: #ffffffdd;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -215,10 +403,9 @@ p.small,
 .streaming-link {
   display: flex;
   padding: 0.75rem;
-  border-radius: 50%;
-  color: #1c2642;
+  color: var(--primary);
   background: transparent;
-  transition: all 125ms cubic-bezier(0, 0.6, 0.5, 1);
+  transition: all 125ms var(--ease);
 }
 
 .streaming-link svg {
@@ -229,13 +416,17 @@ p.small,
 
 .streaming-link:hover,
 .streaming-link:focus-visible {
-  color: #2f7e6b;
+  opacity: 1;
+  color: var(--accent-500);
   transform: scale(1.08);
 }
 
 .streaming-none {
+  position: relative;
   margin: 0;
-  color: #1c2642;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .album-flip-back {
@@ -246,176 +437,18 @@ p.small,
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #2f7e6b;
+  color: var(--primary);
   background: none;
   border: none;
   padding: 0.25rem 0.5rem;
   cursor: pointer;
 }
-
-.album-card.flipped > .glare {
-  opacity: 0;
-  backdrop-filter: blur(0px);
+.album-flip-back:hover {
+  color: var(--accent-500);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .album-flip {
-    transition: none;
-  }
-}
-
-.album-title {
-  color: #000000bb;
-  font-size: 2rem;
-  line-height: 2.5rem;
-  padding: 0 0.5rem;
-  margin: 0;
-  font-weight: 600;
-  grid-area: title;
-}
-.album-artist {
-  color: #2f7e6b;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  padding: 0 0.5rem;
-  margin: 0;
-  font-weight: 500;
-  grid-area: artist;
-}
-
-.album-notes {
-  opacity: 0;
-  transition: all 100ms ease-in;
-  padding: 0 0.5rem;
-}
-.album-card:hover > .album-notes {
-  opacity: 1;
-}
-
-@media (pointer: coarse) and (hover: none) {
-  .album-artist,
-  .album-notes {
-    opacity: 1;
-  }
-  .album-card {
-    background-color: #ffffff;
-  }
-}
-
-.album-details {
-  display: flex;
-  gap: 1rem;
-  flex-direction: column;
-  justify-content: space-between;
-  grid-area: spine;
-  border: 2px solid #ffffff88;
-  background: #ffffff;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.1) 10%,
-    rgba(255, 255, 255, 0.74) 23%,
-    rgba(255, 255, 255, 0.15) 30%,
-    rgba(255, 255, 255, 0.09) 100%
-  );
-}
-
-.album-year {
-  color: #00000088;
-}
-
-.album-genre,
-.album-format,
-.album-year {
-  display: inline-flex;
-  font-size: 0.75rem;
-  line-height: 1em;
-  font-weight: 500;
-  align-items: center;
-  justify-content: center;
-  writing-mode: vertical-lr;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 1rem 0.5rem;
-  color: #5b9f87;
-  width: auto;
-}
-
-.album-notes {
-  font-size: 1rem;
-  color: #000000cc;
-  align-self: start;
-  align-content: start;
-  grid-area: notes;
-}
-
-/*
-*
-* GENRE FILTER *
-*
-*/
-
-.genre-filter {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 3rem;
-}
-
-.genre-filter label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #2f7e6b;
-}
-
-.genre-filter select {
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #1c2642;
-  background-color: #ffffff88;
-  /* chevron */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232f7e6b' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 0.75rem;
-  border: 2px solid #ffffff88;
-  border-radius: 0;
-  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-  cursor: pointer;
-  transition: all 100ms ease-in;
-}
-
-.genre-filter select:hover,
-.genre-filter select:focus-visible {
-  background-color: #ffffff;
-}
-
-@media screen and (max-width: 960px) {
-  /* keep the filter reachable while scrolling on smaller screens */
-  .genre-filter {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    margin: 0 -3rem 2rem;
-    padding: 0.75rem 3rem;
-    background: #c7e3dcee;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .genre-filter select {
-    flex: 1;
-  }
-
-  .albums-container {
-    scroll-margin-top: 5rem;
-  }
+.error {
+  color: var(--muted);
 }
 
 /*
@@ -426,21 +459,13 @@ p.small,
 
 .years-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 64px;
-  padding-bottom: 6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: 2.5rem 1.5rem;
 }
 
-.year-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  transition: all 100ms ease-in;
-}
-
-.year-card:hover,
-.year-card:focus-visible {
-  background-color: #ffffff;
+.year-card:hover {
+  opacity: 1;
 }
 
 .year-art {
@@ -448,39 +473,47 @@ p.small,
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   aspect-ratio: 1 / 1;
-  border: 2px solid #ffffff88;
-  background: #ffffff55;
+  background: var(--placeholder);
 }
 
 .year-art-tile {
   background-size: cover;
   background-position: center;
-  transition: transform 250ms cubic-bezier(0, 0.6, 0.5, 1);
+  transition:
+    transform 250ms var(--ease),
+    opacity 0.25s ease;
 }
 
 .year-card:hover .year-art-tile {
   transform: scale(0.97);
+  opacity: 0.8;
 }
 
 .year-title {
-  color: #000000bb;
-  font-size: 2rem;
-  line-height: 2.5rem;
-  font-weight: 600;
-  padding: 0.5rem 0.5rem 0;
   margin: 0;
+  padding-top: 0.5rem;
+  font-size: 2.5rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transition: color 0.15s ease;
+}
+
+.year-card:hover .year-title {
+  color: var(--accent-500);
 }
 
 .year-count {
-  color: #2f7e6b;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 500;
-  padding: 0 0.5rem 0.5rem;
   margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .album-flip,
   .year-art-tile {
     transition: none;
   }

@@ -1,25 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Albums Aaron Liked in 2026</title>
     <link rel="stylesheet" href="style.css" />
-    <!-- google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
-    <h1>Some of the albums I enjoyed in 2026</h1>
-    <div class="albums-container" id="albums-container"></div>
+    <header class="heading">
+      <a href="/" class="heading-name">Aaron Bergunder</a>
+      <nav class="heading-nav" aria-label="Site">
+        <a href="index.html" class="nav-icon" aria-label="Albums" title="Albums">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 6a6 6 0 0 0-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="/photography">35mm</a>
+      </nav>
+    </header>
+    <main class="page">
+      <div class="intro">
+        <h1>Some of the albums I enjoyed in 2026</h1>
+      </div>
+      <div class="albums-container" id="albums-container"></div>
+    </main>
     <script src="albums.js" data-src="albums-2026.json" type="text/javascript"></script>
   </body>
 </html>
