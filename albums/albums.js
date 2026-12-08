@@ -45,9 +45,8 @@ function albumToHTML(album) {
       <div class="album-cover">
         <div class="album-flip">
           <button type="button" class="album-face album-front" style="${cover}" aria-expanded="false" aria-label="Show streaming links for ${escapeHTML(label)}"></button>
-          <div class="album-face album-back" style="${cover}">
+          <div class="album-face album-back" style="${cover}" tabindex="-1">
             <div class="streaming-links">${streamingLinksHTML(album)}</div>
-            <button type="button" class="album-flip-back" aria-label="Show cover for ${escapeHTML(label)}">Back</button>
           </div>
         </div>
       </div>
@@ -77,7 +76,12 @@ function setupFlipping(container) {
     const card = face.closest(".album-card");
     const flipped = !card.classList.contains("flipped");
     setFlipped(card, flipped);
-    card.querySelector(flipped ? ".album-flip-back" : ".album-front").focus({ preventScroll: true });
+    // Focus the first streaming link (or the back itself when there are none);
+    // clicking the back or pressing Escape flips the card over again.
+    const target = flipped
+      ? card.querySelector(".streaming-link") || card.querySelector(".album-back")
+      : card.querySelector(".album-front");
+    target.focus({ preventScroll: true });
   });
   container.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

@@ -363,6 +363,7 @@ p {
 
 .album-back {
   transform: rotateY(180deg);
+  outline: none; /* focused programmatically only when it has no links */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -415,24 +416,6 @@ p {
   font-size: 0.875rem;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-.album-flip-back {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: var(--primary);
-  background: none;
-  border: none;
-  padding: 0.25rem 0.5rem;
-  cursor: pointer;
-}
-.album-flip-back:hover {
-  color: var(--accent-500);
 }
 
 .error {
