@@ -109,41 +109,6 @@ p {
   white-space: nowrap;
 }
 
-.heading-nav {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.heading-nav a {
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 2rem;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.heading-nav a[aria-current="page"] {
-  color: var(--primary);
-}
-
-/* headphones icon linking to the albums landing page */
-.nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 2rem;
-}
-.nav-icon svg {
-  display: block;
-}
-
-@media screen and (max-width: 480px) {
-  .heading-nav {
-    gap: 0.75rem;
-  }
-}
-
 /*
 *
 * PAGE *

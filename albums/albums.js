@@ -112,7 +112,7 @@ function setupGenreFilter(albums, container) {
   albums.forEach((album) => {
     counts[album.Genre] = (counts[album.Genre] || 0) + 1;
   });
-  const genres = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const genres = Object.keys(counts).sort((a, b) => a.localeCompare(b));
 
   const nav = document.createElement("nav");
   nav.className = "genre-filter";
